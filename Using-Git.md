@@ -1,0 +1,17 @@
+Git is a distributed version control system. Git is an extremely fast way to enable multiple people to edit the files of a project all at once. Each user has a local copy of the project that is synced to the main repository whenever the user decides. Git is very powerful and has a lot of features, so it can be a little bit complicated. But it makes sense when you start using it.
+
+First you need a Github account. Go ahead and make one if you don't have one already. On Windows, you will also need [Git for Windows](https://msysgit.github.io/). Duh. Install it and all that jazz. I only use the command line, but if you want you can learn the GUI. However, be aware that I will be only giving directions through the command line.
+
+Once you have Github and Git, you need to configure Git. Type `git config --global user.name "Your Name"` and then `git config --global user.email your@email.com`. This will set up Git for the computer user you are using. After that, you are ready to use Git.
+
+To start working on the Drone Wars, you need to get the files on your computer. In Git terms, you need to clone the repository. Drone's SSH address is git@github.com:timschwab/drone.git. To clone the repository, type `git clone git@github.com:timschwab/drone.git`. This will create a new directory named "drone" and copy all of drone's files to it. In addition, it will create a directory in drone named ".git". This directory is what tells Git that drone is a Git project. It stores all the information Git uses to do version control.
+
+If at any time you want to make sure your files are the most current version of the project (for example, right before you push them to the server), type `git pull origin master`. This tells Git to get the files of remote repository "origin" and set them to branch "master". A remote repository was set when you cloned drone. Branches are more advanced than this tutorial, but know that the master branch is the default branch.
+
+You should now have the most current version of the project. You can edit the files normally, using whatever programs you normally use. When you have reached a good saving point, it is time to commit. After making some changes (perhaps in the sandbox directory), type `git status`. You will see by the red that Git noticed you edited some files. To get Git up to date, type `git add *`. Now type `git status` again. Now the files are green, so they are ready to be committed. A commit is like a save. It makes the changes a permanent part of the history of the repository. A Git project is simply an initial commit followed by a long train of other commits.
+
+When you are ready to commit, type `git commit -m "A short message"`. The -m option enables you to write a short message describing your changes. Git will automatically use your user name and email to sign the commit. The changes are now part of your local project. To contribute them to the remote repository, you have to push them. Type `git push origin master`. This will send all the commits you have made to the central repository at Github. Once that is finished, BAM. You are a Github contributor.
+
+Finally, you should know about SSH keys. Instead of typing a password every time you want to push some commits, you can create a unique SSH key. To do this, go to your Edit Profile page. Click SSH keys and find the guide to generating the key. It should be at the top, kind of small.
+
+For some more detailed information, the book Pro Git is available online [here](https://progit.org/).
